@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Grafik Adaptif — KeuanganKu Pribadi</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="shell" id="page-dashboard">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div class="title">
+          <h1>Dashboard Grafik Adaptif &amp; Auto-Insight</h1>
+          <p>10 grafik LiveGap yang otomatis menyesuaikan skala angka (Ribuan/Jutaan), kategori, dan kesimpulan dari setiap data yang masuk.</p>
+        </div>
+        <div class="chart-toolbar">
+          <div class="palette-picker">
+            <label for="dashboard-palette">Palet Warna:</label>
+            <select class="input" id="dashboard-palette" style="width:175px;padding:7px 10px;font-size:13px">
+              <option value="livegap">LiveGap Vibrant</option>
+              <option value="ocean">Ocean Blue</option>
+              <option value="emerald">Emerald &amp; Amber</option>
+              <option value="sunset">Sunset Coral</option>
+            </select>
+          </div>
+          <a href="telegram.html" class="btn btn-telegram btn-sm" style="padding:9px 14px;font-size:13px">
+            <i data-icon="bot" data-size="15"></i> Buka Bot Telegram
+          </a>
+        </div>
+      </div>
+
+      <!-- Bar Input Cepat (Mirip Chat Telegram) untuk Melihat Grafik Menyesuaikan Otomatis -->
+      <form id="form-dashboard-quick" class="card" style="padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="badge telegram" style="padding:7px 12px">
+          <i data-icon="bot" data-size="14"></i> Input Cepat &amp; Auto-Grafik
+        </span>
+        <input
+          class="input"
+          id="dashboard-quick-input"
+          style="flex:1;min-width:240px"
+          placeholder="Ketik catatan bebas (contoh: Gaji masuk 8,5jt ke BCA  atau  Makan siang 45rb #Konsumsi)..."
+          required
+        />
+        <button class="btn btn-primary" type="submit">
+          <i data-icon="send" data-size="14"></i> Catat &amp; Buat Grafik Otomatis
+        </button>
+      </form>
+
+      <!-- Filter Jenis Grafik (LiveGap Chart Categories) -->
+      <div class="chart-filter-bar" id="chart-type-filters">
+        <button class="chart-filter-btn active" type="button" data-chart-group="all">
+          Semua Grafik (10 Jenis)
+        </button>
+        <button class="chart-filter-btn" type="button" data-chart-group="trend">
+          Line • Area • Step
+        </button>
+        <button class="chart-filter-btn" type="button" data-chart-group="bar">
+          Bar • Horizontal • Stacked
+        </button>
+        <button class="chart-filter-btn" type="button" data-chart-group="circular">
+          Doughnut • Pie
+        </button>
+        <button class="chart-filter-btn" type="button" data-chart-group="radial">
+          Radar • Polar Area
+        </button>
+      </div>
+
+      <!-- Full Charts Grid (100% Grafik Adaptif + Auto-Insight) -->
+      <div class="charts-full-grid" id="dashboard-charts-grid">
+        <!-- 1. Line Chart -->
+        <section class="card chart-card" data-group="trend">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">1. LINE CHART (GRAFIK GARIS)</span>
+              <h3>Tren Pemasukan, Pengeluaran &amp; Surplus</h3>
+              <p>Otomatis menyesuaikan skala Ribuan (rb) atau Jutaan (jt)</p>
+            </div>
+            <div class="chart-card-actions">
+              <span class="chart-kpi-pill" id="kpi-line">Surplus: Rp0</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-line-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-line-dashboard"></div>
+        </section>
+
+        <!-- 2. Area Chart -->
+        <section class="card chart-card" data-group="trend">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">2. AREA CHART (GRAFIK AREA)</span>
+              <h3>Pertumbuhan Akumulasi Saldo &amp; Arus Kas</h3>
+              <p>Visualisasi volume kas kumulatif sepanjang periode</p>
+            </div>
+            <div class="chart-card-actions">
+              <span class="chart-kpi-pill" id="kpi-area">Saldo: Rp0</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-area-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-area-dashboard"></div>
+        </section>
+
+        <!-- 3. Column / Bar Chart -->
+        <section class="card chart-card" data-group="bar">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">3. BAR / COLUMN CHART (GRAFIK BATANG)</span>
+              <h3>Perbandingan Pemasukan vs Pengeluaran</h3>
+              <p>Komparasi nilai vertikal antar periode/tanggal</p>
+            </div>
+            <div class="chart-card-actions">
+              <span class="chart-kpi-pill" id="kpi-bar">Rasio: 0.0x</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-bar-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-bar-dashboard"></div>
+        </section>
+
+        <!-- 4. Stacked Bar Chart -->
+        <section class="card chart-card" data-group="bar">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">4. STACKED BAR CHART (BATANG BERTUMPUK)</span>
+              <h3>Komposisi Rincian Pengeluaran</h3>
+              <p>Mengelompokkan kategori pengeluaran Anda secara bertumpuk</p>
+            </div>
+            <div class="chart-card-actions">
+              <span class="chart-kpi-pill" id="kpi-stacked">Keluar: Rp0</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-stacked-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-stacked-dashboard"></div>
+        </section>
+
+        <!-- 5. Doughnut Chart -->
+        <section class="card chart-card" data-group="circular">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">5. DOUGHNUT CHART (GRAFIK DONAT)</span>
+              <h3>Proporsi Pengeluaran per Kategori Akun</h3>
+              <p>Persentase distribusi pengeluaran dengan total di pusat</p>
+            </div>
+            <div class="chart-card-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-donut-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-donut-dashboard"></div>
+        </section>
+
+        <!-- 6. Pie Chart -->
+        <section class="card chart-card" data-group="circular">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">6. PIE CHART (GRAFIK LINGKARAN)</span>
+              <h3>Struktur Alokasi Penghasilan &amp; Surplus</h3>
+              <p>Perbandingan porsi pengeluaran terhadap surplus tabungan</p>
+            </div>
+            <div class="chart-card-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-pie-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-pie-dashboard"></div>
+        </section>
+
+        <!-- 7. Radar Chart -->
+        <section class="card chart-card" data-group="radial">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">7. RADAR CHART (GRAFIK SPIDER / RADAR)</span>
+              <h3>Indeks Kesehatan &amp; Performa Finansial</h3>
+              <p>Evaluasi multivariat otomatis berdasarkan rasio kas Anda</p>
+            </div>
+            <div class="chart-card-actions">
+              <span class="chart-kpi-pill" id="kpi-radar">Skor: 0/100</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-radar-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-radar-dashboard"></div>
+        </section>
+
+        <!-- 8. Polar Area Chart -->
+        <section class="card chart-card" data-group="radial">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">8. POLAR AREA CHART (GRAFIK AREA POLAR)</span>
+              <h3>Skala Radius Pos Akun &amp; Kategori</h3>
+              <p>Setiap sektor memiliki sudut sama dengan radius sesuai nominal</p>
+            </div>
+            <div class="chart-card-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-polar-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-polar-dashboard"></div>
+        </section>
+
+        <!-- 9. Horizontal Bar Chart -->
+        <section class="card chart-card" data-group="bar">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">9. HORIZONTAL BAR CHART (BATANG MENDATAR)</span>
+              <h3>Peringkat Nominal per Kategori Akun</h3>
+              <p>Perbandingan langsung volume transaksi per akun</p>
+            </div>
+            <div class="chart-card-actions">
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-hbar-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-hbar-dashboard"></div>
+        </section>
+
+        <!-- 10. Step Chart -->
+        <section class="card chart-card" data-group="trend">
+          <div class="chart-card-head">
+            <div>
+              <span class="chart-type-badge">10. STEP CHART (GRAFIK TANGGA)</span>
+              <h3>Mutasi Saldo Kas Bertahap per Transaksi</h3>
+              <p>Perubahan lonjakan saldo buku besar setiap transaksi terjadi</p>
+            </div>
+            <div class="chart-card-actions">
+              <span class="chart-kpi-pill" id="kpi-step">0 Transaksi</span>
+              <button class="btn btn-secondary btn-sm" type="button" data-export-svg="chart-step-dashboard" title="Unduh SVG">
+                <i data-icon="download" data-size="13"></i> SVG
+              </button>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-step-dashboard"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

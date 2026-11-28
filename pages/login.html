@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akses Buku Pribadi — KeuanganKu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="../index.html" class="brand">
+        <div class="logo"><i data-icon="bar-chart-3" data-size="18"></i></div>
+        <span>KeuanganKu Pribadi</span>
+      </a>
+      <h1 style="margin-top:22px">Buka Buku Keuangan Anda</h1>
+      <p>Buku catatan ini bersifat 100% pribadi untuk memantau grafik arus kas, anggaran, dan sinkronisasi Bot Telegram Anda.</p>
+
+      <form class="auth-form" id="form-login">
+        <div class="field">
+          <label for="login-email">Email Pemilik Buku</label>
+          <input class="input" id="login-email" type="email" value="rahmad@personal.id" placeholder="nama@email.com" required />
+        </div>
+        <div class="field">
+          <label for="login-password">PIN / Kata Sandi Pribadi</label>
+          <input class="input" id="login-password" type="password" value="12345678" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Buka Dashboard Grafik</button>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px">
+          <a href="dashboard.html" style="color:var(--brand);font-weight:600">Langsung ke Dashboard →</a>
+          <a href="register.html" style="color:var(--muted);font-weight:600">Atur Buku Baru</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

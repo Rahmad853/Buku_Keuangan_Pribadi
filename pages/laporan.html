@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Keuangan &amp; Buku Besar 4 Kolom Pribadi — KeuanganKu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="shell" id="page-laporan">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div class="title">
+          <h1>Laporan Keuangan &amp; Buku Besar Pribadi</h1>
+          <p>Rekapitulasi otomatis Surplus/Defisit, Jurnal Umum, Buku Besar 4 Kolom, dan Arus Kas dari hasil kiriman struk Telegram Anda.</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" id="btn-export-pdf" type="button">
+            <i data-icon="printer" data-size="15"></i> Cetak / Simpan PDF
+          </button>
+          <button class="btn btn-primary" id="btn-export-excel" type="button">
+            <i data-icon="download" data-size="15"></i> Unduh Excel (CSV)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div class="stat">
+          <div class="label">Status Buku</div>
+          <div class="value" style="font-size:20px">Data Asli</div>
+          <div class="trend">Tersinkronisasi dengan Telegram</div>
+        </div>
+        <div class="stat stat-emerald">
+          <div class="label">Total Pemasukan</div>
+          <div class="value mono" id="lap-pendapatan" style="font-size:20px">Rp0</div>
+          <div class="trend">Akumulasi kas masuk</div>
+        </div>
+        <div class="stat stat-rose">
+          <div class="label">Total Pengeluaran</div>
+          <div class="value mono" id="lap-beban" style="font-size:20px">Rp0</div>
+          <div class="trend negative">Akumulasi kas keluar</div>
+        </div>
+        <div class="stat stat-sky">
+          <div class="label">Surplus / Tabungan Bersih</div>
+          <div class="value mono" id="lap-laba" style="font-size:20px">Rp0</div>
+          <div class="trend">Selisih bersih</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-tab-target="pane-laba-rugi">
+            <i data-icon="file-text" data-size="15"></i> 1. Ringkasan Surplus / Defisit
+          </button>
+          <button class="tab-btn" type="button" data-tab-target="pane-jurnal-umum">
+            <i data-icon="book-open" data-size="15"></i> 2. Jurnal Umum (Double-Entry)
+          </button>
+          <button class="tab-btn" type="button" data-tab-target="pane-buku-besar">
+            <i data-icon="file-spreadsheet" data-size="15"></i> 3. Buku Besar 4 Kolom (Ledger)
+          </button>
+          <button class="tab-btn" type="button" data-tab-target="pane-arus-kas">
+            <i data-icon="bar-chart-3" data-size="15"></i> 4. Laporan Arus Kas Pribadi
+          </button>
+        </div>
+
+        <!-- Tab 1 -->
+        <div class="tab-pane active" id="pane-laba-rugi">
+          <h3 style="margin-top:4px;margin-bottom:14px">Laporan Pemasukan, Pengeluaran &amp; Surplus Bersih</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos Akun / Kategori Keuangan Pribadi</th>
+                  <th class="text-right">Nominal (IDR)</th>
+                </tr>
+              </thead>
+              <tbody id="table-laba-rugi"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div class="tab-pane" id="pane-jurnal-umum">
+          <h3 style="margin-top:4px;margin-bottom:14px">Jurnal Umum Otomatis (General Journal)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>No. Ref</th>
+                  <th>Uraian Akun &amp; Keterangan</th>
+                  <th class="text-right">Debit</th>
+                  <th class="text-right">Kredit</th>
+                </tr>
+              </thead>
+              <tbody id="table-jurnal-umum"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3 -->
+        <div class="tab-pane" id="pane-buku-besar">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+            <h3 style="margin:0">Buku Besar 4 Kolom (Four-Column General Ledger)</h3>
+            <div style="display:flex;align-items:center;gap:8px">
+              <label for="ledger-account-filter" style="font-size:13px;font-weight:700">Pilih Pos Akun:</label>
+              <select class="input" id="ledger-account-filter" style="width:280px"></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Ref</th>
+                  <th>Uraian Mutasi</th>
+                  <th class="text-right">Mutasi Debit</th>
+                  <th class="text-right">Mutasi Kredit</th>
+                  <th class="text-right">Saldo Debit</th>
+                  <th class="text-right">Saldo Kredit</th>
+                </tr>
+              </thead>
+              <tbody id="table-buku-besar"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4 -->
+        <div class="tab-pane" id="pane-arus-kas">
+          <h3 style="margin-top:4px;margin-bottom:14px">Laporan Arus Kas Pribadi (Cash Flow Statement)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Komponen Arus Kas</th>
+                  <th class="text-right">Nominal (IDR)</th>
+                </tr>
+              </thead>
+              <tbody id="table-arus-kas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

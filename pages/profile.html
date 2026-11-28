@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Buku Pribadi — KeuanganKu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="shell" id="page-profile">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div class="title">
+          <h1>Pengaturan Buku Keuangan Pribadi</h1>
+          <p>Atur identitas pemilik buku, batas anggaran bulanan, target tabungan, dan cadangkan (backup) data pribadi Anda.</p>
+        </div>
+        <button class="btn btn-secondary" id="btn-backup-json" type="button">
+          <i data-icon="download" data-size="15"></i> Backup Data (.JSON)
+        </button>
+      </div>
+
+      <div class="card" style="max-width:820px">
+        <form id="form-profile">
+          <div class="form-grid">
+            <div class="field">
+              <label for="prof-name">Nama Pemilik Buku</label>
+              <input class="input" id="prof-name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="prof-book">Nama Buku Keuangan</label>
+              <input class="input" id="prof-book" type="text" required />
+            </div>
+            <div class="field">
+              <label for="prof-email">Email Pribadi</label>
+              <input class="input" id="prof-email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="prof-budget">Batas Anggaran Pengeluaran Bulanan (Rp)</label>
+              <input class="input mono" id="prof-budget" type="number" min="100000" step="50000" required />
+            </div>
+            <div class="field full">
+              <label for="prof-savings">Target Tabungan / Surplus Bulanan (Rp)</label>
+              <input class="input mono" id="prof-savings" type="number" min="0" step="50000" required />
+            </div>
+            <div class="field full">
+              <label for="prof-bio">Catatan / Tujuan Finansial Pribadi</label>
+              <textarea class="input" id="prof-bio" style="min-height:100px"></textarea>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:20px">
+            <button class="btn btn-primary" type="submit">
+              Simpan Pengaturan Pribadi
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

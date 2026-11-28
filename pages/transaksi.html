@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Transaksi &amp; Struk Telegram — KeuanganKu</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="shell" id="page-transaksi">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div class="title">
+          <h1>Catatan Transaksi &amp; Hasil Struk Telegram</h1>
+          <p>Seluruh foto struk belanja yang Anda kirim ke Bot Telegram otomatis tercatat di sini dan masuk ke laporan buku besar.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="file" id="input-import-csv" accept=".csv" style="display:none" />
+          <button class="btn btn-secondary" id="btn-import-csv" type="button">
+            <i data-icon="upload" data-size="15"></i> Impor CSV
+          </button>
+          <button class="btn btn-secondary" id="btn-export-csv" type="button">
+            <i data-icon="download" data-size="15"></i> Ekspor CSV
+          </button>
+          <a href="telegram.html" class="btn btn-telegram">
+            <i data-icon="camera" data-size="15"></i> Kirim Foto Struk di Telegram
+          </a>
+          <button class="btn btn-primary" id="btn-add-trx" type="button">
+            <i data-icon="plus" data-size="15"></i> Input Manual
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Kas & Indikator Batas Anggaran Pribadi (Dimulai dari Rp0) -->
+      <div class="grid4" style="margin-bottom:18px">
+        <div class="stat">
+          <div class="label">Total Saldo Kas</div>
+          <div class="value mono" id="trx-stat-saldo">Rp0</div>
+          <div class="trend">Seluruh dompet pribadi</div>
+        </div>
+        <div class="stat stat-emerald">
+          <div class="label">Total Pemasukan</div>
+          <div class="value mono" id="trx-stat-masuk">Rp0</div>
+          <div class="trend">Gaji, jasa &amp; investasi</div>
+        </div>
+        <div class="stat stat-rose">
+          <div class="label">Total Pengeluaran</div>
+          <div class="value mono" id="trx-stat-keluar">Rp0</div>
+          <div class="trend negative">Struk belanja &amp; tagihan</div>
+        </div>
+        <div class="stat stat-sky">
+          <div class="label">
+            <span>Pemakaian Budget</span>
+            <strong id="trx-budget-pct" style="color:var(--brand)">0% Terpakai</strong>
+          </div>
+          <div class="budget-progress-track">
+            <div class="budget-progress-fill" id="trx-budget-fill" style="width:0%"></div>
+          </div>
+          <div class="mono" id="trx-budget-text" style="font-size:12px;color:var(--muted);font-weight:700">
+            Rp0 (Batas belum diatur)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="searchbar" style="margin-top:0">
+          <div style="position:relative;flex:1;min-width:220px">
+            <span style="position:absolute;left:12px;top:11px;color:var(--muted)">
+              <i data-icon="search" data-size="16"></i>
+            </span>
+            <input class="input" id="trx-search" style="padding-left:38px" placeholder="Cari ID, nama merchant struk, dompet, atau kategori..." />
+          </div>
+          <select class="input" id="trx-filter-type" style="width:165px">
+            <option value="ALL">Semua Jenis</option>
+            <option value="INCOME">Pemasukan (+)</option>
+            <option value="EXPENSE">Pengeluaran (-)</option>
+          </select>
+          <select class="input" id="trx-filter-category" style="width:210px">
+            <option value="ALL">Semua Kategori</option>
+          </select>
+          <select class="input" id="trx-filter-source" style="width:175px">
+            <option value="ALL">Semua Sumber</option>
+            <option value="Telegram">Foto Struk Telegram</option>
+            <option value="Web">Input Manual Web</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tanggal</th>
+                <th>Keterangan / Merchant Struk</th>
+                <th>Kategori Pos</th>
+                <th>Dompet / Rekening</th>
+                <th>Sumber Laporan</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Aksi &amp; Struk</th>
+              </tr>
+            </thead>
+            <tbody id="trx-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Lihat Rincian Struk Digital dari Bot Telegram -->
+  <div class="modal-backdrop" id="modal-receipt-view">
+    <div class="modal" style="max-width:440px">
+      <div class="modal-header">
+        <h3>🧾 Rincian Struk Bot Telegram</h3>
+        <button class="modal-close" type="button" data-close-modal>&times;</button>
+      </div>
+      <div id="receipt-modal-body"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px">
+        <a href="laporan.html" class="btn btn-secondary btn-sm">Buka Buku Besar →</a>
+        <button class="btn btn-primary btn-sm" type="button" data-close-modal>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Transaksi Pribadi -->
+  <div class="modal-backdrop" id="modal-trx">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-trx-title">Tambah Catatan Keuangan Manual</h3>
+        <button class="modal-close" type="button" data-close-modal>&times;</button>
+      </div>
+      <form id="form-trx">
+        <input type="hidden" id="trx-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="trx-date">Tanggal Transaksi</label>
+            <input class="input" id="trx-date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="trx-type">Jenis Arus Kas</label>
+            <select class="input" id="trx-type" required>
+              <option value="INCOME">Pemasukan (+)</option>
+              <option value="EXPENSE">Pengeluaran (-)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trx-category">Kategori Pos</label>
+            <input class="input" id="trx-category" list="account-categories" placeholder="Contoh: Konsumsi &amp; Kebutuhan Harian" required />
+            <datalist id="account-categories">
+              <option value="Gaji &amp; Penghasilan Utama"></option>
+              <option value="Pendapatan Jasa / Freelance"></option>
+              <option value="Konsumsi &amp; Kebutuhan Harian"></option>
+              <option value="Transportasi &amp; BBM"></option>
+              <option value="Internet &amp; Langganan Digital"></option>
+              <option value="Tempat Tinggal &amp; Utilitas"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="trx-wallet">Dompet / Rekening</label>
+            <select class="input" id="trx-wallet">
+              <option value="Rekening Utama">Rekening Utama</option>
+              <option value="Tabungan &amp; Investasi">Tabungan &amp; Investasi</option>
+              <option value="Dompet Tunai / E-Wallet">Dompet Tunai / E-Wallet</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="trx-amount">Nominal (Rp)</label>
+            <input class="input mono" id="trx-amount" type="number" min="1" step="any" placeholder="Contoh: 250000" required />
+          </div>
+          <div class="field full">
+            <label for="trx-desc">Keterangan / Catatan</label>
+            <input class="input" id="trx-desc" type="text" placeholder="Contoh: Belanja bulanan atau honor proyek" required />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px">
+          <button class="btn btn-secondary" type="button" data-close-modal>Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan Catatan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

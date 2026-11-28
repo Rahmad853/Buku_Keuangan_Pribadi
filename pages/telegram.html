@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Telegram Keuangan Universal — KeuanganKu Pribadi</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="shell" id="page-telegram">
+    <aside class="sidebar" id="app-sidebar"></aside>
+
+    <main class="content">
+      <div class="topbar">
+        <div class="title">
+          <h1>Bot Telegram Pencatatan Keuangan Universal</h1>
+          <p>Kirim apa saja ke Bot Telegram Anda (chat biasa, daftar catatan multi-baris, foto struk, screenshot transfer/QRIS, PDF invoice, atau CSV) — semua otomatis menjadi Laporan &amp; 10 Grafik.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="badge telegram" id="tg-status-badge">Universal Bot Aktif (Teks, Struk, PDF, CSV)</span>
+          <button class="btn btn-secondary" id="btn-tg-send-report" type="button">
+            <i data-icon="send" data-size="14"></i> Cek Rekap Laporan
+          </button>
+          <button class="btn btn-telegram" id="btn-tg-sync" type="button">
+            <i data-icon="refresh-cw" data-size="14"></i> Sinkronkan dari Telegram
+          </button>
+        </div>
+      </div>
+
+      <div class="tg-studio-grid">
+        <!-- Kolom Kiri: Apa Saja yang Bisa Dikirim ke Telegram & Pengaturan Token -->
+        <div style="display:grid;gap:18px;align-content:start">
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h3 style="margin:0">1. Semua Jenis Catatan yang Bisa Dikirim via Telegram</h3>
+              <span class="badge income">Universal Parser</span>
+            </div>
+            <p style="font-size:13px;margin-bottom:14px">
+              Tidak hanya foto struk belanja — Bot Telegram Anda kini mengenali <strong>seluruh bentuk aktivitas keuangan pribadi</strong>:
+            </p>
+            <div style="display:grid;gap:10px;font-size:12.5px">
+              <div style="padding:11px 14px;border-radius:13px;background:var(--card-alt);border:1px solid var(--border)">
+                <div style="font-weight:800;color:var(--brand);margin-bottom:3px">💬 1. Chat Teks Bebas / Bahasa Sehari-hari</div>
+                <div style="color:var(--muted)">Ketik tanpa rumus rumit: <span class="command-code">Makan siang 45rb</span>, <span class="command-code">Isi bensin 150 ribu</span>, atau <span class="command-code">Gaji bulan ini cair 8,5jt ke BCA</span>.</div>
+              </div>
+              <div style="padding:11px 14px;border-radius:13px;background:var(--card-alt);border:1px solid var(--border)">
+                <div style="font-weight:800;color:var(--success);margin-bottom:3px">📝 2. Banyak Catatan Sekaligus (Multi-Baris / Rekap Harian)</div>
+                <div style="color:var(--muted)">Kirim 3–10 baris pengeluaran/pemasukan sekaligus dalam satu pesan chat; bot akan mencatat semuanya satu per satu secara otomatis.</div>
+              </div>
+              <div style="padding:11px 14px;border-radius:13px;background:var(--card-alt);border:1px solid var(--border)">
+                <div style="font-weight:800;color:#8b5cf6;margin-bottom:3px">📎 3. Foto Struk, Screenshot Transfer/QRIS, PDF Invoice &amp; CSV</div>
+                <div style="color:var(--muted)">Kirim gambar struk, bukti transfer m-Banking, dokumen PDF tagihan, maupun file spreadsheet <code>.csv</code>.</div>
+              </div>
+              <div style="padding:11px 14px;border-radius:13px;background:var(--card-alt);border:1px solid var(--border)">
+                <div style="font-weight:800;color:#f59e0b;margin-bottom:3px">⚙️ 4. Kontrol Saldo Awal, Budget &amp; Koreksi via Chat</div>
+                <div style="color:var(--muted)">Gunakan <span class="command-code">/saldoawal 10jt</span>, <span class="command-code">/budget 5jt</span>, <span class="command-code">/hapus</span> (batal transaksi terakhir), atau <span class="command-code">/laporan</span>.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h3 style="margin:0">2. Hubungkan Token Bot Telegram Asli (@BotFather)</h3>
+              <span class="badge active">Live Auto-Sync 4 Detik</span>
+            </div>
+            <p style="font-size:13px;margin-bottom:14px">
+              Masukkan HTTP API Token dari <strong>@BotFather</strong>. Saat aktif, semua halaman website (termasuk halaman 10 Grafik Dashboard) akan otomatis memperbarui grafik secara <em>real-time</em> setiap kali Anda mengirim pesan di Telegram.
+            </p>
+
+            <form id="form-tg-config" style="display:grid;gap:13px">
+              <div class="field">
+                <label for="tg-bot-token">Telegram Bot Token</label>
+                <input class="input mono" id="tg-bot-token" type="password" placeholder="Masukkan token dari @BotFather..." />
+              </div>
+              <div class="field">
+                <label for="tg-chat-id">Chat ID Pribadi (Otomatis terisi saat Anda chat ke Bot)</label>
+                <input class="input mono" id="tg-chat-id" type="text" placeholder="Otomatis terdeteksi..." />
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" type="submit">
+                  <i data-icon="bot" data-size="15"></i> Simpan &amp; Aktifkan Auto-Sync Bot
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Kolom Kanan: Panel Chat & Upload Segala Jenis Catatan/Lampiran ke Bot -->
+        <section class="tg-chat-window">
+          <div class="tg-chat-header">
+            <div style="display:flex;align-items:center;gap:11px">
+              <div class="tg-bot-avatar"><i data-icon="bot" data-size="20"></i></div>
+              <div>
+                <div style="font-weight:800;font-size:14px">Asisten Bot Keuangan Universal</div>
+                <div style="font-size:11.5px;color:#34d399">● Online • Menerima Chat Bebas, Multi-Baris, Struk, PDF &amp; CSV</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <a href="dashboard.html" class="btn btn-secondary btn-sm" style="background:#232e3c;color:#fff;border-color:#2f3e50">
+                10 Grafik →
+              </a>
+            </div>
+          </div>
+
+          <div class="tg-chat-messages" id="tg-chat-messages"></div>
+
+          <div class="tg-quick-chips">
+            <button class="tg-chip" type="button" data-tg-cmd="/laporan">
+              📊 Cek /laporan &amp; Insight
+            </button>
+            <button class="tg-chip" type="button" data-tg-cmd="/hapus">
+              ↩️ /hapus (Undo Terakhir)
+            </button>
+            <button class="tg-chip" type="button" data-tg-cmd="/bantuan">
+              ❓ Panduan Lengkap
+            </button>
+          </div>
+
+          <form class="tg-chat-inputbar" id="form-tg-simulator">
+            <input type="file" id="tg-photo-input" accept="image/*,.pdf,.csv,.txt" style="display:none" />
+            <label for="tg-photo-input" class="tg-upload-btn" title="Kirim Foto Struk, Bukti Transfer, PDF Invoice, atau File CSV">
+              <i data-icon="upload" data-size="15"></i> Lampirkan File / Foto
+            </label>
+            <input id="tg-sim-input" type="text" placeholder="Ketik apa saja (misal: Makan siang 45rb atau Gaji masuk 8,5jt)..." />
+            <button class="btn btn-telegram" type="submit" style="padding:10px 15px">
+              <i data-icon="send" data-size="15"></i>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>
